@@ -1,4 +1,5 @@
 DIRECT YOUTUBE DATA COLLECTION:
+
 To carry out the code necessary for our project, you have to generate a person YouTube Data API key. This can be done through the Google Cloud Console, the API key should be of type YouTube Data v3. Once you connect your API key to the code notebook, and install the necessary imports in the first cell, the code pulling data from YouTube should work. 
 
 To match the structure of our code, you should save the API key to a separate file called my_api_info and name it as a variable youtube_api_key.
@@ -11,6 +12,7 @@ Step 5 imports the YouTube transcript API, and collects the transcript from ever
 
 
 TRANSCRIPT ANALYSIS:
+
 The next step is analyzing the transcripts using the LLM. In order to use the LLM, you need to generate a second API key from NaviGator. This is done by opening the NaviGator AI toolkit, going to virtual keys, and creating a new key. For model we used get-oss-120b.
 
 To use the LLM, import OpenAI
