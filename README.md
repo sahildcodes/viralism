@@ -13,7 +13,7 @@ Step 5 imports the YouTube transcript API, and collects the transcript from ever
 
 TRANSCRIPT ANALYSIS:
 
-The next step is analyzing the transcripts using the LLM. In order to use the LLM, you need to generate a second API key from NaviGator. This is done by opening the NaviGator AI toolkit, going to virtual keys, and creating a new key. For model we used get-oss-120b.
+The next step is analyzing the transcripts using the LLM. In order to use the LLM, you need to generate a second API key from NaviGator. This is done by opening the NaviGator AI toolkit, going to virtual keys, and creating a new key. For model we used get-oss-120b. We then place this key as a variable in a separate txt file, and import it to be used in the Notebook so that it isn't seen.
 
 To use the LLM, import OpenAI
 
@@ -23,9 +23,17 @@ Since the previous code should have created a CSV containing all the data, this 
 
 The code will analyze all transcripts that have not yet been analyzed, and print whether analysis for each video was successful or not. It should also save the data every 10 videos. Once all this data is collected, it should create and save to a new CSV.
 
+The code is broken up in two cells so that you can run the first part, connecting to the LLM, importing the necessary packages, and initializing the function, without starting to actually analyze the data. This way you can see how many transcripts have previously been analyzed and how many are remaining. Then you can run the code in the next cell, starting to analyze remaining transcripts.
+
+We have a the head of a DataFrame showing what our data looks like for reference below. It is important to note that the LLM came up with slightly different count values for some of the videos when ran a second time to test the code. This makes sense since it is a machine and will not interpret the transcripts perfectly and the same each time, but this explains discrepancies between our submitted CSV and the DataFrame in this notebook. 
+
 LINEAR REGRESSION MODEL:
 
+
+These are the two CSV files created by our code:
 
 Video features data, virality baseline data, and transcripts are saved in virality_sample.csv
 
 Transcript analysis data is saved in youtube_llm_analysis.csv
+
+To analyze the transcripts, which are contained in the virality_sample.csv, you will need to ensure that python can access the file and specify where it is located. For example, df = pd.read_csv("/Users/emilyblumhof/Desktop/virality_sample.csv"), my file was on my desktop, so the code specifies this. 
